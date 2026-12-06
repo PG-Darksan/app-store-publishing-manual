@@ -113,7 +113,7 @@ window.STORE_MANUAL_APPS = [
             {
               id: "3",
               title: "お支払いプロファイルとの名義不一致に注意",
-              body: "Googleお支払いプロファイルの漢字/ローマ字表記と提出する身分証・D-U-N-S登録情報が1文字でもズレると本人確認が差し戻される。事前に表記を統一しておきましょう"
+              body: "Googleお支払いプロファイルの漢字/ローマ字表記と提出する身分証・D-U-N-S登録情報が1文字でもズレると本人確認が差し戻される。表記は事前に統一する"
             }
           ]
         }
@@ -131,7 +131,7 @@ window.STORE_MANUAL_APPS = [
           },
           {
             title: "targetSdk = 36（Android 16）と 16KBページサイズ対応",
-            desc: "2026年8月31日以降、新規・更新ともに `targetSdk = 36` が必須。NDK/C++ネイティブライブラリを含むアプリは **16KBメモリページサイズ** 互換（AGP 8.5+ / NDK r28+）も確認してください"
+            desc: "2026年8月31日以降、新規・更新ともに `targetSdk = 36` が必須。NDK/C++ネイティブライブラリを含むアプリは **16KBメモリページサイズ** 互換（AGP 8.5+ / NDK r28+）も確認する"
           },
           {
             title: "Playアプリ署名の有効化と `.aab` ビルド検証",
@@ -221,7 +221,7 @@ android {
             {
               id: "1",
               title: "FirebaseやGoogleログインには「アプリ署名鍵」のSHA-1を登録",
-              body: "本番配信されるAPKはGoogle側のアプリ署名鍵で再署名される。ローカルのアップロード鍵のSHA-1だけ登録していると、本番版でGoogleログインが失敗する定番トラブルが起きる。必ずPlay ConsoleのSHA-1/SHA-256をFirebase等に追加してください。"
+              body: "本番配信されるAPKはGoogle側のアプリ署名鍵で再署名される。ローカルのアップロード鍵のSHA-1だけ登録していると、本番版でGoogleログインが失敗する定番トラブルが起きる。Play ConsoleのSHA-1/SHA-256もFirebase等に追加する"
             },
             {
               id: "2",
@@ -253,7 +253,7 @@ android {
           },
           {
             title: "14日間中に最低1〜2回はフィードバック反映アップデートを実施",
-            desc: "テスターが一度も起動せず、アプリ更新もゼロのままだと、14日経過後の「本番環境へのアクセス申請」で **『テストが不十分』として追加14日間やり直し** を食らいます。軽微なUI改善やバグ修正でもよいので期間中に1回リリース更新を挟みましょう"
+            desc: "テスターが一度も起動せず、アプリ更新もゼロのままだと、14日経過後の「本番環境へのアクセス申請」で **『テストが不十分』として追加14日間やり直し** になる。軽微なUI改善やバグ修正でよいので期間中に1回は更新を出す"
           },
           {
             title: "14日満了後に「本番環境へのアクセス申請」フォームを具体記述",
@@ -408,7 +408,7 @@ android {
             {
               id: "1",
               title: "データセーフティの自動スキャン不一致が多発",
-              body: "「データを収集しない」と申告しても、FirebaseやAdMobが内部で広告IDやクラッシュログを送信しているとPlayの自動解析でリジェクトされる。導入SDKの公式データ開示ガイドを必ず確認してください"
+              body: "「データを収集しない」と申告しても、FirebaseやAdMobが内部で広告IDやクラッシュログを送信しているとPlayの自動解析でリジェクトされる。導入SDKの公式データ開示ガイドを確認する"
             },
             {
               id: "2",
@@ -418,7 +418,7 @@ android {
             {
               id: "3",
               title: "子ども向け（13歳未満）を含めると審査基準が激変",
-              body: "ターゲット層に13歳未満を含めると「ファミリーポリシー」対象となり、利用可能な広告SDKや収集データが厳格制限される。一般向けユーティリティなら「13歳以上」または「18歳以上」を適切に選択してください"
+              body: "ターゲット層に13歳未満を含めると「ファミリーポリシー」対象となり、利用可能な広告SDKや収集データが厳格制限される。一般向けユーティリティなら「13歳以上」か「18歳以上」を選ぶ"
             }
           ]
         }
@@ -518,7 +518,7 @@ suspend fun handlePurchase(billingClient: BillingClient, purchase: Purchase) {
             {
               id: "1",
               title: "基本プランを有効化しないとアプリから取得できない",
-              body: "定期購入アイテムを作成しただけでは `queryProductDetailsAsync()` で返却されません。配下の「基本プラン」を必ず「有効化」し、対象国・価格を保存してください"
+              body: "定期購入アイテムを作成しただけでは `queryProductDetailsAsync()` で返らない。配下の「基本プラン」を「有効化」し、対象国・価格を保存する"
             },
             {
               id: "2",
@@ -566,7 +566,7 @@ suspend fun handlePurchase(billingClient: BillingClient, purchase: Purchase) {
           },
           {
             title: "法人（Organization）登録は D-U-N-S 番号＋電話確認が必須",
-            desc: "法人名義でストア表示したい場合はD-U-N-S番号が必須。Apple担当者から代表電話への在籍確認コールが入るため、登記情報とWebサイトの連絡先を一致させておきます"
+            desc: "法人名義でストア表示したい場合はD-U-N-S番号が必須。Apple担当者から代表電話への在籍確認コールが入るため、登記情報とWebサイトの連絡先を一致させておく"
           },
           {
             title: "App Store Connect でアプリレコードを作成 ＆ 税務・口座登録",
@@ -576,7 +576,7 @@ suspend fun handlePurchase(billingClient: BillingClient, purchase: Purchase) {
         callout: {
           type: "info",
           title: "Small Business Program（手数料 30% → 15%）は必ず事前申請",
-          body: "年間収益100万ドル未満の開発者は「App Store Small Business Program」へ申請するだけで課金手数料が半額の15%になる。アカウント有効化直後に申し込んでおきましょう"
+          body: "年間収益100万ドル未満の開発者は「App Store Small Business Program」へ申請するだけで課金手数料が半額の15%になる。アカウント有効化の直後に申し込むとよい"
         },
         screen: {
           url: "https://appstoreconnect.apple.com/apps",
@@ -633,12 +633,12 @@ suspend fun handlePurchase(billingClient: BillingClient, purchase: Purchase) {
             {
               id: "1",
               title: "Bundle ID は公開後に変更不可",
-              body: "Xcodeプロジェクトの `PRODUCT_BUNDLE_IDENTIFIER` と1文字でも異なるとアップロードできない。逆ドメイン形式（`jp.example.appname`）で恒久的に使えるIDを決めてください"
+              body: "Xcodeプロジェクトの `PRODUCT_BUNDLE_IDENTIFIER` と1文字でも異なるとアップロードできない。逆ドメイン形式（`jp.example.appname`）で恒久的に使えるIDを決める"
             },
             {
               id: "2",
               title: "Paid Apps契約が「有効」でないと課金テストも動かない",
-              body: "有料アプリ契約・口座・税務が未完了のままだと、StoreKit 2で商品一覧を取得しても空配列が返る。課金実装前に必ず「有効（Active）」にしておきましょう"
+              body: "有料アプリ契約・口座・税務が未完了のままだと、StoreKit 2で商品一覧を取得しても空配列が返る。課金実装前に「有効（Active）」にしておく"
             },
             {
               id: "3",
@@ -657,7 +657,7 @@ suspend fun handlePurchase(billingClient: BillingClient, purchase: Purchase) {
         steps: [
           {
             title: "Signing & Capabilities で自動署名（Automatic Signing）を設定",
-            desc: "Xcodeのターゲット設定で Team を選び `Automatically manage signing` をONにします。Push通知・Sign in with Apple・In-App Purchase などの Capability もここで追加する"
+            desc: "Xcodeのターゲット設定で Team を選び `Automatically manage signing` をONにする。Push通知・Sign in with Apple・In-App Purchase などの Capability もここで追加する"
           },
           {
             title: "`PrivacyInfo.xcprivacy`（プライバシーマニフェスト）を同梱",
@@ -755,7 +755,7 @@ xcodebuild -exportArchive -archivePath build/MyApp.xcarchive \\
             {
               id: "2",
               title: "Info.plistの権限理由文言は「具体的な機能名」を書く",
-              body: "「写真にアクセスします」だけの曖昧な文言は Guideline 5.1.1 で即リジェクトされる。「プロフィールアイコンを設定するために写真ライブラリを使用します」のように具体例を書いてください"
+              body: "「写真にアクセスします」だけの曖昧な文言は Guideline 5.1.1 で即リジェクトされる。「プロフィールアイコンを設定するために写真ライブラリを使用します」のように用途を具体的に書く"
             },
             {
               id: "3",
@@ -849,7 +849,7 @@ xcodebuild -exportArchive -archivePath build/MyApp.xcarchive \\
             {
               id: "3",
               title: "初回は「手動リリース」推奨",
-              body: "「自動的にリリース」だと深夜に審査通過した瞬間に公開される。プレスリリースやWebサイト更新と合わせたい場合は「このバージョンを手動でリリース」を選びましょう"
+              body: "「自動的にリリース」だと深夜に審査通過した瞬間に公開される。プレスリリースやWebサイト更新と合わせたい場合は「このバージョンを手動でリリース」を選ぶ"
             }
           ]
         }
@@ -1017,7 +1017,7 @@ final class BillingManager: ObservableObject {
         callout: {
           type: "ok",
           title: "MSIX配布なら年間数万円のコード署名証明書が不要！",
-          body: "Web直配布の `.exe` は SmartScreen 警告を消すために高価なEV証明書やTrusted Signingが必要だが、Microsoft Store 経由の **MSIX** なら Microsoft が自動で信頼済み署名を付与してくれるため SmartScreen 警告が一切出ません"
+          body: "Web直配布の `.exe` は SmartScreen 警告を消すために高価なEV証明書やTrusted Signingが必要だが、Microsoft Store 経由の **MSIX** なら Microsoft が信頼済みの署名を付けるため SmartScreen 警告は出ない"
         },
         screen: {
           url: "https://partner.microsoft.com/dashboard/windows/onboarding",
@@ -1107,7 +1107,7 @@ final class BillingManager: ObservableObject {
           },
           {
             title: "WACK（Windows App Certification Kit）で事前テスト",
-            desc: "Windows SDK付属の WACK をローカルで実行し、クラッシュ・禁止API・マニフェスト不備・アイコンサイズ漏れを提出前に100%潰しておきます"
+            desc: "Windows SDK付属の WACK をローカルで実行し、クラッシュ・禁止API・マニフェスト不備・アイコンサイズ漏れを提出前に潰しておく"
           }
         ],
         code: {
@@ -1188,7 +1188,7 @@ appcert.exe test -appxpackagepath ./MyWindowsApp_1.0.0.0_x64.msix -reportoutputp
             {
               id: "2",
               title: "Win32 .exe/.msi のサイレント引数が動かないと即リジェクト",
-              body: "Microsoft Store（wingetバックエンド）はバックグラウンドで無音インストールを行う。ダイアログが出て止まるインストーラーは認定テストで落ちるため、事前にコマンドプロンプトで無音完走を確認してください"
+              body: "Microsoft Store（wingetバックエンド）はバックグラウンドで無音インストールを行う。ダイアログが出て止まるインストーラーは認定テストで落ちるため、事前にコマンドプロンプトで無音インストールが最後まで通るか確認する"
             },
             {
               id: "3",

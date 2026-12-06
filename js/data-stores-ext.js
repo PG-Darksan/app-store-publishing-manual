@@ -113,7 +113,7 @@ cd dist && zip -r ../extension-mv3.zip . -x "*.DS_Store" "*.map"`
             {
               id: "1",
               title: "不要なソースマップ(.map)やテストファイルをZIPに含めない",
-              body: "ZIP内に使っていないスクリプトや `eval()`・外部URL文字列が残っていると自動セキュリティチェックで警告・リジェクトされる。ビルド成果物だけをクリーンに圧縮してください"
+              body: "ZIP内に使っていないスクリプトや `eval()`・外部URL文字列が残っていると自動セキュリティチェックで警告・リジェクトされる。ビルド成果物だけを圧縮する"
             },
             {
               id: "2",
@@ -202,7 +202,7 @@ cd dist && zip -r ../extension-mv3.zip . -x "*.DS_Store" "*.map"`
             {
               id: "1",
               title: "無関係な複数機能を詰め込むと「単一目的違反」",
-              body: "「タブ整理＋広告ブロック＋スクリーンショット」のように目的が散らばる拡張はリジェクト対象だ。機能同士が1つの明確なゴールに統合されている説明を書いてください"
+              body: "「タブ整理＋広告ブロック＋スクリーンショット」のように目的が散らばる拡張はリジェクト対象だ。機能が1つの明確な目的にまとまっている説明を書く"
             },
             {
               id: "2",
@@ -242,7 +242,7 @@ cd dist && zip -r ../extension-mv3.zip . -x "*.DS_Store" "*.map"`
         label: "無料登録・Chrome流用申請",
         heading: "1. Partner Center 無料登録 ＆ Chrome MV3 ZIP のそのまま申請",
         intro:
-          "Microsoft Store 開発者アカウントと同じ Partner Center から「Microsoft Edge」プログラムを無料で有効化できる。Chrome拡張を作ったら、同じZIPでEdge Add-onsにも必ず出しておきましょう",
+          "Microsoft Store 開発者アカウントと同じ Partner Center から「Microsoft Edge」プログラムを無料で有効化できる。Chrome拡張を作ったら、同じZIPでEdge Add-onsにも出せる",
         steps: [
           {
             title: "Partner Center で「Microsoft Edge」プログラムに無料登録",
@@ -330,7 +330,7 @@ function isRestrictedUrl(url = "") {
             {
               id: "2",
               title: "説明文に「Chrome」と残したまま提出しない",
-              body: "Chrome Web Storeの説明文をコピペして「Chromeのツールバーから〜」と書いたままだと、メタデータ不備で差し戻されることがある。「Microsoft Edge」または「ブラウザ」へ書き換えましょう"
+              body: "Chrome Web Storeの説明文をコピペして「Chromeのツールバーから〜」と書いたままだと、メタデータ不備で差し戻されることがある。「Microsoft Edge」か「ブラウザ」へ書き換える"
             },
             {
               id: "3",

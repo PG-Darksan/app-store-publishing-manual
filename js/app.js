@@ -572,7 +572,7 @@
     if (list.length === 0) {
       grid.innerHTML = `
         <div class="rejection-card" style="grid-column:1 / -1; text-align:center; padding:32px;">
-          <p style="margin:0;color:var(--ink-muted);font-weight:700;">条件に一致するリジェクト事例がない。検索キーワードを短くする</p>
+          <p style="margin:0;color:var(--ink-muted);font-weight:700;">条件に一致するリジェクト事例は無い。検索語を短くして試す</p>
         </div>
       `;
       return;
