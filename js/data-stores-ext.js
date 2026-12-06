@@ -37,7 +37,7 @@ window.STORE_MANUAL_EXTS = [
           },
           {
             title: "権限は `activeTab` を優先し、`host_permissions` は最小限に",
-            desc: "`<all_urls>` や `*://*/*`、`tabs`、`scripting` などの強い権限を含めると手動審査キューに入り日数が延ぶ。クリック時のみ動作するなら `activeTab` を使うのが最速通過の鉄則だ"
+            desc: "`<all_urls>` や `*://*/*`、`tabs`、`scripting` などの強い権限を含めると手動審査キューに入り日数が延びる。クリック時のみ動作するなら `activeTab` を使うのが最速通過の鉄則だ"
           }
         ],
         code: {
