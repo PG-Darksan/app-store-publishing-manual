@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>アプリストア公開・審査突破の完全マニュアル（2026年最新版）｜Google Play・App Store・Microsoft Store・Chrome/Edge/Firefox拡張</title>
+  <meta
+    name="description"
+    content="Google Play（12人×14日クローズドテスト・API 36・Billing v8/v9）、App Store（Xcode 26・StoreKit 2）、Microsoft Store（登録無料・MSIX/Win32・独自課金0%）およびChrome・Edge・Firefoxブラウザ拡張のアカウント登録・署名・最新管理画面UI解説・リジェクト事例対策・課金連携までを網羅した完全実務マニュアル。"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="アプリストア公開・審査突破の完全マニュアル（2026年最新版）" />
+  <meta
+    property="og:description"
+    content="3大アプリストア＋3大ブラウザ拡張ストアのアカウント登録・署名パッケージ作成・最新管理画面UI・リジェクト突破テンプレ・課金連携・公開前チェックリストを1ページに完全網羅。"
+  />
+  <meta property="og:url" content="https://pg-darksan.github.io/app-store-publishing-manual/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/mockups.css" />
+</head>
+<body>
+  <!-- ======================================================================
+       SITE HEADER
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="アプリストア公開・審査突破の完全マニュアル トップ">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <span>
+          ストア公開完全マニュアル
+          <span class="brand-sub">APPS &amp; BROWSER EXTENSIONS · 2026</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="メインナビゲーション">
+        <a href="#comparison" class="nav-link">6大ストア比較</a>
+        <a href="#store-guides" class="nav-link">最新画面つき手順</a>
+        <a href="#closed-test-sim" class="nav-link">Play 14日テスト</a>
+        <a href="#mv3-diff" class="nav-link">3ブラウザ拡張比較</a>
+        <a href="#rejections" class="nav-link">リジェクト事典</a>
+        <a href="#billing-overview" class="nav-link">課金連携</a>
+        <a href="#checklist" class="nav-link">公開チェック</a>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          href="#visitor-counter-card"
+          class="header-visitor-pill"
+          id="header-visitor-pill"
+          title="累計来客数（クリックで詳細へ）"
+        >
+          <span class="live-dot" id="header-live-dot" aria-hidden="true"></span>
+          <span class="header-visitor-label">来客</span>
+          <span class="header-visitor-count" id="header-visitor-count">—</span>
+        </a>
+
+        <a
+          href="https://hisator-notebook.com/"
+          id="header-hisator-pr"
+          class="header-pr-pill"
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+          title="PR・広告：HisatorNotebook — マップ・ノート・動画・3大AIを1つに"
+        >
+          <img
+            src="./assets/hisator-logo.png"
+            alt="HisatorNotebook"
+            width="20"
+            height="20"
+            decoding="async"
+          />
+          <span class="header-pr-tag">PR</span>
+          <span class="header-pr-name">HisatorNotebook</span>
+        </a>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          class="icon-btn"
+          aria-label="ダークモードに切替"
+          title="ライト / ダーク切替"
+        >
+          ☾
+        </button>
+
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="icon-btn mobile-menu-btn"
+          aria-label="メニューを開く"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav">
+      <div class="mobile-nav-links">
+        <a href="#comparison">6大ストア比較表</a>
+        <a href="#store-guides">最新画面つき手順</a>
+        <a href="#closed-test-sim">Google Play 14日テスト</a>
+        <a href="#mv3-diff">Chrome / Edge / Firefox比較</a>
+        <a href="#rejections">リジェクト事例＆テンプレ</a>
+        <a href="#billing-overview">課金連携・手数料</a>
+        <a href="#checklist">公開前チェックリスト</a>
+        <a href="#visitor-counter-card">来客数カウンター</a>
+        <a
+          href="https://hisator-notebook.com/"
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+          style="grid-column: 1 / -1;"
+        >
+          PR：HisatorNotebook 公式サイトを見る ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ====================================================================
+         HERO SECTION
+         ==================================================================== -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-meta-bar">
+          <span class="hero-eyebrow">DEVELOPER RELEASE FIELD MANUAL · UPDATED DECEMBER 2026</span>
+
+          <div class="hero-odometer-bar" aria-label="累計来客数カウンター">
+            <span class="live-dot" id="hero-live-dot" aria-hidden="true"></span>
+            <span>累計来客数</span>
+            <span class="odometer-digits" id="hero-visitor-odometer">—</span>
+            <span class="hero-today-badge" id="hero-visitor-today">本日 — 名</span>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <div>
+            <h1 class="hero-title">
+              アプリストア公開・審査突破の完全マニュアル
+            </h1>
+            <p class="hero-lead">
+              <strong>Google Play・App Store・Microsoft Store</strong> の3大アプリストアから、
+              <strong>Chrome・Edge・Firefox</strong> の3大ブラウザ拡張ストアまで。
+              アカウント登録・証明書と署名パッケージ作成・最新管理画面の入力急所・審査リジェクト事例と返信テンプレート・課金連携を、2026年12月時点の最新仕様で一気通貫にまとめました。
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#store-guides" class="btn btn-primary">最新画面つき手順を読む ↓</a>
+              <a href="#rejections" class="btn btn-secondary">リジェクト対策事典（18選）</a>
+              <a href="#checklist" class="btn btn-secondary">公開前チェックリスト</a>
+            </div>
+
+            <div class="hero-store-jumps" aria-label="対象ストアへショートカット">
+              <button type="button" class="store-jump-btn" data-hero-jump="google-play">
+                <span class="store-dot" style="background:#0f9d58"></span>Google Play
+              </button>
+              <button type="button" class="store-jump-btn" data-hero-jump="app-store">
+                <span class="store-dot" style="background:#1d1d1f"></span>App Store
+              </button>
+              <button type="button" class="store-jump-btn" data-hero-jump="microsoft-store">
+                <span class="store-dot" style="background:#0067b8"></span>Microsoft Store
+              </button>
+              <button type="button" class="store-jump-btn" data-hero-jump="chrome-store">
+                <span class="store-dot" style="background:#1a73e8"></span>Chrome 拡張
+              </button>
+              <button type="button" class="store-jump-btn" data-hero-jump="edge-addons">
+                <span class="store-dot" style="background:#0078d4"></span>Edge 拡張
+              </button>
+              <button type="button" class="store-jump-btn" data-hero-jump="firefox-amo">
+                <span class="store-dot" style="background:#e66000"></span>Firefox AMO
+              </button>
+            </div>
+          </div>
+
+          <aside class="hero-updates-panel" aria-label="2026年最新の重要ルール変更ハイライト">
+            <div class="hero-updates-head">
+              <h2 class="hero-updates-title">2026年 最新要件ハイライト</h2>
+              <span class="hero-updates-date">2026.12 確認済</span>
+            </div>
+            <ul class="update-list">
+              <li class="update-item">
+                <span class="update-tag tag-play">Play</span>
+                <span>新規・更新は <strong>Android 16 (API 36)</strong> ＆ <strong>Billing v8以上</strong> 必須。個人クローズドテストは <strong>12人×14日連続</strong>。</span>
+              </li>
+              <li class="update-item">
+                <span class="update-tag tag-apple">iOS</span>
+                <span><strong>Xcode 26 / iOS 26 SDK</strong> ビルド必須。<code>PrivacyInfo.xcprivacy</code> とアプリ内アカウント削除・復元ボタンを厳格確認。</span>
+              </li>
+              <li class="update-item">
+                <span class="update-tag tag-ms">Win</span>
+                <span><strong>個人（2025/9〜）・法人（2026/5〜）とも登録料 $0 無料化！</strong> 非ゲーム独自課金は手数料0%（100%還元）。</span>
+              </li>
+              <li class="update-item">
+                <span class="update-tag tag-firefox">拡張</span>
+                <span>Chrome/EdgeはMV3共通ZIP可。Firefox AMOは <strong><code>gecko.id</code> 必須</strong>＋Minify/TS時の<strong>元ソース提出義務</strong>に注意。</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 1: 6-STORE COMPARISON MATRIX
+         ==================================================================== -->
+    <section class="section" id="comparison">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">01 · OVERVIEW MATRIX</span>
+            <h2 class="section-title">6大ストア横断比較マトリクス（2026年最新）</h2>
+            <p class="section-desc">
+              アプリストア3種・ブラウザ拡張ストア3種の登録費、審査スピード、パッケージ形式、最小技術要件、手数料、独自ルールを一目で比較できます。
+            </p>
+          </div>
+
+          <div class="filter-pills" role="group" aria-label="ストア種別フィルタ">
+            <button type="button" class="pill-btn is-active" data-matrix-filter="all">全6ストア</button>
+            <button type="button" class="pill-btn" data-matrix-filter="app">アプリストア (3)</button>
+            <button type="button" class="pill-btn" data-matrix-filter="ext">ブラウザ拡張 (3)</button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>ストア / 対象</th>
+                <th>開発者登録費</th>
+                <th>審査目安</th>
+                <th>署名・パッケージ形式</th>
+                <th>2026年 最小技術要件</th>
+                <th>課金手数料</th>
+                <th>特記事項・最大の注意点</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 2: STORE-BY-STORE INTERACTIVE GUIDE WITH LATEST CONSOLE UI
+         ==================================================================== -->
+    <section class="section section-alt" id="store-guides">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">02 · STEP-BY-STEP WITH LATEST CONSOLE UI</span>
+            <h2 class="section-title">最新管理画面つき・ストア別 完全申請マニュアル</h2>
+            <p class="section-desc">
+              ストアと工程（登録 → 署名・ビルド → 審査提出 → 課金連携）を切り替えて確認できます。右側の最新管理画面UIの <strong>番号ブロック（①②③）をクリック</strong> すると、現場でハマりやすい設定ポイントが表示されます。
+            </p>
+          </div>
+        </div>
+
+        <div class="store-tabs" id="store-tabs" role="tablist" aria-label="ストア選択タブ"></div>
+        <div class="store-panel" id="store-panel" aria-live="polite"></div>
+
+        <!-- Inline native PR strip (subtle & developer-relevant) -->
+        <aside class="pr-inline-strip" aria-label="PR HisatorNotebook">
+          <div class="pr-inline-left">
+            <img
+              src="./assets/hisator-logo.png"
+              alt="HisatorNotebook"
+              width="34"
+              height="34"
+              loading="lazy"
+            />
+            <div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="pr-badge">PR</span>
+                <strong style="font-size:0.86rem;color:var(--ink);">ストア申請の仕様書・スクリーンショット・審査メモを1画面で整理</strong>
+              </div>
+              <span style="font-size:0.78rem;color:var(--ink-secondary);">
+                マインドマップ・PDF・Markdown・3大AI CLIを統合した Windows / Android ワークスペース「HisatorNotebook」
+              </span>
+            </div>
+          </div>
+          <a
+            href="https://hisator-notebook.com/"
+            class="btn btn-secondary btn-sm"
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+          >
+            hisator-notebook.com を見る ↗
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 3: GOOGLE PLAY 12 TESTERS × 14 DAYS SIMULATOR
+         ==================================================================== -->
+    <section class="section" id="closed-test-sim">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">03 · GOOGLE PLAY CLOSED TESTING TOOLKIT</span>
+            <h2 class="section-title">Google Play クローズドテスト（12人×14日連続）完全攻略シミュレーター</h2>
+            <p class="section-desc">
+              2023年11月以降作成の個人開発者アカウントが必ず通る「12人×14日連続オプトイン」要件の日程計算・安全バッファ判定・本番アクセス申請アンケートの模範回答をまとめました。
+            </p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-grid">
+            <div>
+              <h3 class="stage-heading">日程 ＆ 離脱リスク シミュレーター</h3>
+              <p class="stage-intro">
+                クローズドテストが審査通過し、12人目のオプトインが完了した日を入力してください。
+              </p>
+
+              <div class="sim-controls">
+                <div class="field-group">
+                  <label for="sim-start-date">12人到達日（公開中）</label>
+                  <input type="date" id="sim-start-date" class="field-input" />
+                </div>
+                <div class="field-group">
+                  <label for="sim-testers">オプトイン済み人数（名）</label>
+                  <input type="number" id="sim-testers" class="field-input" min="0" max="200" value="18" />
+                </div>
+                <div class="field-group" style="grid-column: 1 / -1;">
+                  <label for="sim-dropout">想定途中離脱・アンインストール人数（名）</label>
+                  <input type="number" id="sim-dropout" class="field-input" min="0" max="50" value="2" />
+                </div>
+              </div>
+
+              <div class="sim-results-grid">
+                <div class="sim-metric">
+                  <span class="sim-metric-label">実質継続人数</span>
+                  <span class="sim-metric-val" id="sim-effective-count">16 名</span>
+                </div>
+                <div class="sim-metric">
+                  <span class="sim-metric-label">本番アクセス申請可能日</span>
+                  <span class="sim-metric-val" id="sim-apply-date">—</span>
+                </div>
+                <div class="sim-metric">
+                  <span class="sim-metric-label">製品版公開の目安</span>
+                  <span class="sim-metric-val" id="sim-release-date">—</span>
+                </div>
+              </div>
+
+              <div class="sim-verdict is-ok" id="sim-verdict"></div>
+            </div>
+
+            <div>
+              <h3 class="stage-heading">本番アクセス申請フォーム 模範回答テンプレート</h3>
+              <p class="stage-intro">
+                14日経過後に表示される審査アンケートでは、抽象的な1行回答を避け、具体的なテスト活動と改善実績を記入します。
+              </p>
+
+              <div class="qa-accordion">
+                <details class="qa-item" open>
+                  <summary>Q1. テスターの募集方法とテスト内容（Recruitment &amp; Engagement）</summary>
+                  <div class="qa-body">
+                    <p id="tpl-play-q1" style="margin:0 0 8px;">開発者コミュニティ（X・Discord・個人テストグループ）でAndroid実機ユーザー18名を募集し、Googleグループ経由でクローズドテストに参加してもらいました。14日間にわたり初回オンボーディング、データ保存・同期、ダークモード表示、オフライン動作の4シナリオを実機（Android 13〜16）で継続検証しました。</p>
+                    <button type="button" class="copy-btn" data-copy-target="tpl-play-q1">回答例をコピー</button>
+                  </div>
+                </details>
+
+                <details class="qa-item">
+                  <summary>Q2. テストで得られたフィードバックとアプリに加えた変更</summary>
+                  <div class="qa-body">
+                    <p id="tpl-play-q2" style="margin:0 0 8px;">テスターから「小画面端末でボタン下部が切れる」「初回権限拒否時にエラー案内が出ない」「リスト読み込み時の表示遅延」の3点が報告されました。期間中にv1.0.2およびv1.0.3をリリースし、Edge-to-Edgeインセット調整・権限ガイドダイアログ追加・キャッシュ最適化を実装し、全項目を再検証済みです。</p>
+                    <button type="button" class="copy-btn" data-copy-target="tpl-play-q2">回答例をコピー</button>
+                  </div>
+                </details>
+
+                <details class="qa-item">
+                  <summary>Q3. 本番公開の準備が整ったと判断した根拠</summary>
+                  <div class="qa-body">
+                    <p id="tpl-play-q3" style="margin:0 0 8px;">Android Vitalsおよび事前テストレポートにてクラッシュ率0%・ANR 0件を確認し、14日間の継続利用で致命的な不具合が解消されたため、一般ユーザーへの製品版リリース準備が完了したと判断しました。</p>
+                    <button type="button" class="copy-btn" data-copy-target="tpl-play-q3">回答例をコピー</button>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 4: CROSS-BROWSER MV3 DIFF (CHROME / EDGE / FIREFOX)
+         ==================================================================== -->
+    <section class="section section-alt" id="mv3-diff">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">04 · CROSS-BROWSER EXTENSION ARCHITECTURE</span>
+            <h2 class="section-title">Chrome・Edge・Firefox 3ブラウザ拡張 共通開発＆申請の決定的な違い</h2>
+            <p class="section-desc">
+              1つのコードベースから3大ブラウザストアへ同時リリースする際に必ず押さえるべき <code>manifest.json</code>・審査ルール・課金の差分を整理しました。
+            </p>
+          </div>
+        </div>
+
+        <div class="diff-grid">
+          <article class="diff-card">
+            <div class="diff-card-head">
+              <h3 class="diff-card-title">Chrome Web Store</h3>
+              <span class="update-tag tag-chrome">$5 · MV3必須</span>
+            </div>
+            <ul class="diff-list">
+              <li><code>background.service_worker</code> を使用（常駐バックグラウンド不可）</li>
+              <li><code>chrome.identity.getAuthToken()</code> が使えるがEdge/Firefoxでは動かない</li>
+              <li>プライバシー画面で <strong>単一目的</strong> と <strong>全権限の理由</strong> の記述が必須</li>
+              <li>外部CDNのJS読み込み（リモートホストコード）は完全禁止</li>
+              <li>ストア公式課金廃止済み → <strong>Stripe / ExtensionPay</strong> 等（手数料0%）</li>
+            </ul>
+            <button type="button" class="btn btn-secondary btn-sm" data-hero-jump="chrome-store">Chrome画面ガイドを見る →</button>
+          </article>
+
+          <article class="diff-card">
+            <div class="diff-card-head">
+              <h3 class="diff-card-title">Microsoft Edge Add-ons</h3>
+              <span class="update-tag tag-edge">$0 · ZIP流用可</span>
+            </div>
+            <ul class="diff-list">
+              <li>Chrome用 MV3 <code>.zip</code> を<strong>無改変でそのまま提出可能</strong></li>
+              <li>Partner Center登録料 <strong>$0（完全無料）</strong>・Edgeアカウント同期対応</li>
+              <li>日本の法人PC環境ではChromeストアが禁止されEdge公式のみ許可されるケースが多い</li>
+              <li>ストアロゴは <strong>300×300px PNG</strong> を別途用意し、説明文の「Chrome」表記を除去</li>
+              <li>Edge Publish API v1.1 でGitHub Actionsから自動リリース可能</li>
+            </ul>
+            <button type="button" class="btn btn-secondary btn-sm" data-hero-jump="edge-addons">Edge画面ガイドを見る →</button>
+          </article>
+
+          <article class="diff-card">
+            <div class="diff-card-head">
+              <h3 class="diff-card-title">Firefox Add-ons (AMO)</h3>
+              <span class="update-tag tag-firefox">$0 · ソース提出</span>
+            </div>
+            <ul class="diff-list">
+              <li>MV3では <strong><code>browser_specific_settings.gecko.id</code> が絶対必須</strong></li>
+              <li>バックグラウンドは <code>background.scripts</code>（イベントページ）が最も安定</li>
+              <li>TS/Vite/Webpack等でビルド・圧縮時は <strong>未圧縮元ソースZIP＋ビルド手順提出義務</strong></li>
+              <li><code>innerHTML</code> への変数代入はXSS警告対象 → <code>textContent</code> / DOM API推奨</li>
+              <li><code>npx web-ext lint</code> ＆ <code>web-ext sign</code> で自己配布（Unlisted）署名も無料</li>
+            </ul>
+            <button type="button" class="btn btn-secondary btn-sm" data-hero-jump="firefox-amo">Firefox画面ガイドを見る →</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 5: REJECTION CASES ENCYCLOPEDIA (18 CASES + TEMPLATES)
+         ==================================================================== -->
+    <section class="section" id="rejections">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">05 · REJECTION ENCYCLOPEDIA &amp; APPEAL TEMPLATES</span>
+            <h2 class="section-title">審査リジェクト事例 ＆ 突破テンプレート事典（全18選）</h2>
+            <p class="section-desc">
+              実務で最も遭遇しやすい6大ストアのリジェクト理由を、原因・改善策・そのまま審査チームへ返せる英語返信テンプレート付きで収録しています。
+            </p>
+          </div>
+        </div>
+
+        <div class="rejection-toolbar">
+          <div class="filter-pills" role="group" aria-label="リジェクト事例ストアフィルタ">
+            <button type="button" class="pill-btn is-active" data-rej-filter="all">すべて</button>
+            <button type="button" class="pill-btn" data-rej-filter="google-play">Google Play</button>
+            <button type="button" class="pill-btn" data-rej-filter="app-store">App Store</button>
+            <button type="button" class="pill-btn" data-rej-filter="microsoft-store">Microsoft Store</button>
+            <button type="button" class="pill-btn" data-rej-filter="chrome-store">Chrome 拡張</button>
+            <button type="button" class="pill-btn" data-rej-filter="edge-addons">Edge 拡張</button>
+            <button type="button" class="pill-btn" data-rej-filter="firefox-amo">Firefox AMO</button>
+          </div>
+
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input
+              type="search"
+              id="rejection-search"
+              class="search-input"
+              placeholder="キーワード検索（例：4.2, 12人, ソース, 復元, innerHTML）"
+              aria-label="リジェクト事例を検索"
+            />
+          </div>
+        </div>
+
+        <div class="rejection-count" id="rejection-count"></div>
+        <div class="rejection-grid" id="rejection-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 6: BILLING & MONETIZATION ARCHITECTURE (2026)
+         ==================================================================== -->
+    <section class="section section-alt" id="billing-overview">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">06 · BILLING &amp; MONETIZATION (2026 RULES)</span>
+            <h2 class="section-title">課金連携・手数料・日本のスマホ新法（MSCA）実務まとめ</h2>
+            <p class="section-desc">
+              アプリストアのネイティブ課金、2025年末施行の日本スマホ新法（MSCA）に伴う2026年最新手数料ルール、Windows・ブラウザ拡張の独自課金戦略を比較整理しました。
+            </p>
+          </div>
+        </div>
+
+        <div class="billing-grid">
+          <article class="billing-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <h3 class="diff-card-title">Google Play / App Store</h3>
+              <span class="update-tag tag-play">モバイル標準</span>
+            </div>
+            <div class="billing-rate-row">
+              <span class="billing-rate">15%</span>
+              <span class="billing-rate-note">年売上100万ドル未満（要申請）</span>
+            </div>
+            <ul class="billing-points">
+              <li>Androidは <strong>Billing Library v8 / v9</strong>＋3日以内の <code>acknowledgePurchase()</code> が必須</li>
+              <li>iOSは <strong>StoreKit 2</strong>＋<code>AppStore.sync()</code> 復元ボタン＋EULA/Privacyリンク必須</li>
+              <li><strong>日本スマホ新法（MSCA）</strong>：代替決済・Webリンクで課金手数料5%軽減可能（ただしストアサービス手数料10〜15%＋警告画面・報告義務あり）</li>
+              <li>iOS/Android両対応なら <strong>RevenueCat</strong> 等でRTDN / Server Notifications V2を統合すると保守コスト激減</li>
+            </ul>
+          </article>
+
+          <article class="billing-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <h3 class="diff-card-title">Microsoft Store（Windows）</h3>
+              <span class="update-tag tag-ms">独自課金 0%</span>
+            </div>
+            <div class="billing-rate-row">
+              <span class="billing-rate">0%</span>
+              <span class="billing-rate-note">非ゲーム×独自決済（100%還元）</span>
+            </div>
+            <ul class="billing-points">
+              <li>非ゲームアプリは <strong>Stripe / Paddle / Lemon Squeezy</strong> 持ち込みでストア手数料 <strong>完全0%</strong></li>
+              <li>Microsoftの請求代行（Store Commerce）を使う場合はアプリ15% / PCゲーム12%</li>
+              <li>MSIX配布でSmartScreen警告を回避しつつ、自社Web課金とアカウント同期させるハイブリッド構成が最強</li>
+              <li>個人・法人とも登録料$0のためテスト・公開コストゼロ</li>
+            </ul>
+          </article>
+
+          <article class="billing-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <h3 class="diff-card-title">Chrome / Edge / Firefox 拡張</h3>
+              <span class="update-tag tag-chrome">外部決済自由</span>
+            </div>
+            <div class="billing-rate-row">
+              <span class="billing-rate">0%</span>
+              <span class="billing-rate-note">ストア手数料なし（決済代行のみ）</span>
+            </div>
+            <ul class="billing-points">
+              <li>3ブラウザともストア独自の課金強制なし・外部Web決済を自由に導入可能</li>
+              <li>個人開発の最速導入：<strong>ExtensionPay</strong>（Stripe連携・数行で導入）または <strong>Lemon Squeezy / Gumroad</strong>（ライセンスキー認証）</li>
+              <li>無料プラン＋Pro機能のフリーミアム設計にすると審査官もログインなしで基本機能を即テスト可能</li>
+              <li>決済完了Webhookでサーバー側にライセンス状態を保存し、拡張側は定期検証のみ行う</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 7: INTERACTIVE PRE-SUBMISSION CHECKLIST
+         ==================================================================== -->
+    <section class="section" id="checklist">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">07 · PRE-SUBMISSION FLIGHT CHECK</span>
+            <h2 class="section-title">審査提出直前 インタラクティブ・チェックリスト</h2>
+            <p class="section-desc">
+              提出対象ストアで絞り込んでチェックできます。進捗はお使いのブラウザ（localStorage）に自動保存されます。
+            </p>
+          </div>
+        </div>
+
+        <div class="checklist-shell">
+          <div class="checklist-top">
+            <div class="filter-pills" role="group" aria-label="チェックリスト対象ストア">
+              <button type="button" class="pill-btn is-active" data-chk-filter="all">全項目 (24)</button>
+              <button type="button" class="pill-btn" data-chk-filter="google-play">Google Play</button>
+              <button type="button" class="pill-btn" data-chk-filter="app-store">App Store</button>
+              <button type="button" class="pill-btn" data-chk-filter="microsoft-store">Microsoft Store</button>
+              <button type="button" class="pill-btn" data-chk-filter="chrome-store">Chrome 拡張</button>
+              <button type="button" class="pill-btn" data-chk-filter="edge-addons">Edge 拡張</button>
+              <button type="button" class="pill-btn" data-chk-filter="firefox-amo">Firefox AMO</button>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:12px;">
+              <strong class="mono" id="checklist-progress-text" style="font-size:0.84rem;color:var(--ink);">完了 0 / 24</strong>
+              <button type="button" class="btn btn-secondary btn-sm" id="checklist-reset-btn">リセット</button>
+            </div>
+          </div>
+
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="checklist-progress-fill"></div>
+          </div>
+
+          <div class="checklist-grid" id="checklist-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         HISATORNOTEBOOK OFFICIAL PR / ADVERTISEMENT BANNER
+         ==================================================================== -->
+    <aside class="pr-banner-section" id="hisator-pr-banner" aria-label="スポンサー広告 HisatorNotebook">
+      <div class="container">
+        <div class="pr-banner">
+          <div class="pr-logo-wrap">
+            <img
+              src="./assets/hisator-logo.png"
+              alt="HisatorNotebook アプリアイコン"
+              width="76"
+              height="76"
+              loading="lazy"
+            />
+          </div>
+
+          <div>
+            <div class="pr-label-row">
+              <span class="pr-badge">PR · SPONSORED</span>
+              <span class="pr-platform-tags">Windows 10/11 (Microsoft Store対応) · Android · 30言語対応</span>
+            </div>
+            <h2 class="pr-title">
+              HisatorNotebook — マップもノートもPDFも動画も、3大AIも 1つに。
+            </h2>
+            <p class="pr-desc">
+              個人開発の設計メモ、各ストアの審査チェックリスト、PDF仕様書の直接書き込み、YouTube学習動画の広告無し視聴、さらに ChatGPT・Gemini・Claude API ＆ Claude Code / Codex / Antigravity CLI まで 1ウィンドウ（最大4画面分割）で完結するオールインワン・AIワークスペース。
+            </p>
+            <div class="pr-features">
+              <span class="pr-feat-chip">階層マインドマップ</span>
+              <span class="pr-feat-chip">PDF直接書込 ＆ Office編集</span>
+              <span class="pr-feat-chip">2×2 4画面分割</span>
+              <span class="pr-feat-chip">3大AI API &amp; CLI統合</span>
+              <span class="pr-feat-chip">自動スナップショット保護</span>
+            </div>
+          </div>
+
+          <div class="pr-cta-col">
+            <a
+              href="https://hisator-notebook.com/"
+              class="btn btn-dark"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+            >
+              hisator-notebook.com を開く ↗
+            </a>
+            <span class="pr-domain">無料ダウンロードあり · Windows / Android</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ======================================================================
+       SITE FOOTER + LIVE VISITOR COUNTER CARD
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand-title">アプリストア公開・審査突破の完全マニュアル（2026年最新版）</p>
+          <p class="footer-text">
+            Google Play・App Store・Microsoft Store および Chrome・Edge・Firefox ブラウザ拡張機能の公開プロセスを、最新管理画面UI・署名コマンド・リジェクト対策テンプレート・課金連携・チェックリストで網羅する個人＆チーム開発者向け実務リファレンスです。
+          </p>
+          <p class="footer-disclaimer">
+            ※ 収録している各ストアの仕様・手数料・API/SDK要件（Android API 36 / Billing Library v8・v9 / Xcode 26 / Microsoft Store無料登録 / 日本スマホ新法MSCA 等）は2026年12月時点の公式ドキュメントに基づいています。管理画面UIは学習・手順確認用に最新構成を再現したインタラクティブプレビューです。
+          </p>
+        </div>
+
+        <div class="visitor-card" id="visitor-counter-card" aria-label="来客数カウンター">
+          <div class="visitor-card-head">
+            <span>来客数カウンター</span>
+            <span class="mono" style="font-size:0.7rem;color:var(--accent);">VISITOR STATS</span>
+          </div>
+          <div class="visitor-stats-row">
+            <div class="visitor-stat-box">
+              <span class="visitor-stat-label">累計来客数</span>
+              <span class="visitor-stat-num" id="footer-visitor-count">—</span>
+            </div>
+            <div class="visitor-stat-box">
+              <span class="visitor-stat-label">本日の来客 (JST)</span>
+              <span class="visitor-stat-num" id="footer-today-count">—</span>
+            </div>
+            <div class="visitor-stat-box">
+              <span class="visitor-stat-label">あなたの訪問</span>
+              <span class="visitor-stat-num" id="personal-visit-count">1</span>
+            </div>
+          </div>
+          <div class="visitor-status-line">
+            <span class="live-dot" id="visitor-status-dot" aria-hidden="true"></span>
+            <span id="visitor-status-note">集計データを読み込み中...</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 アプリストア公開・審査突破の完全マニュアル · Published on GitHub Pages</span>
+        <span>
+          関連リンク：
+          <a href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">HisatorNotebook (PR)</a>
+          ·
+          <a href="https://github.com/PG-Darksan/app-store-publishing-manual" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       MODAL: CONSOLE SCREEN LIGHTBOX
+       ====================================================================== -->
+  <div
+    class="modal-backdrop"
+    id="screen-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-screen-title"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-screen-title" style="margin:0;font-size:1rem;"></h3>
+          <div id="modal-screen-sub" class="mono" style="font-size:0.72rem;color:var(--ink-muted);margin-top:2px;"></div>
+        </div>
+        <button type="button" class="icon-btn" id="modal-close-btn" aria-label="閉じる">✕</button>
+      </div>
+      <div class="modal-body" id="modal-screen-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="./js/data-stores-apps.js"></script>
+  <script src="./js/data-stores-ext.js"></script>
+  <script src="./js/data-rejections.js"></script>
+  <script src="./js/counter.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
