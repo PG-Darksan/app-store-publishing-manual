@@ -13,7 +13,7 @@ window.STORE_MANUAL_EXTS = [
     feeBadge: "$5 (初回のみ)",
     badges: ["Manifest V3 完全必須", "単一目的原則", "リモートJS禁止"],
     summary:
-      "世界最大のブラウザ拡張ストア。Manifest V3（MV3）完全移行済み。審査の核心は「単一目的（Single Purpose）」「最小権限の正当化」「リモートホストコードの完全禁止」の3点です。",
+      "世界最大のブラウザ拡張ストア。Manifest V3（MV3）完全移行済み。審査の核心は「単一目的（Single Purpose）」「最小権限の正当化」「リモートホストコードの完全禁止」の3点だ。",
     quickFacts: [
       { label: "登録費", value: "$5（買い切り）" },
       { label: "審査目安", value: "1〜5営業日（広範権限は長め）" },
@@ -25,19 +25,19 @@ window.STORE_MANUAL_EXTS = [
         label: "登録・パッケージ",
         heading: "1. Chrome Web Store デベロッパー登録（$5）＆ MV3 ZIP作成",
         intro:
-          "Googleアカウントに2段階認証を有効化し、初回のみ $5 を支払えば最大20個の拡張機能を公開できます。公開用グループアカウントを使うとチーム運用や引き継ぎも安全です。",
+          "Googleアカウントに2段階認証を有効化し、初回のみ $5 を支払えば最大20個の拡張機能を公開できる。公開用グループアカウントを使うとチーム運用や引き継ぎも安全だ",
         steps: [
           {
             title: "デベロッパーダッシュボードで $5 決済 ＆ メールアドレス確認",
-            desc: "Chrome Web Store Developer Dashboard にログインして登録料 $5 を決済。アカウントタブで「連絡先メールアドレス」を認証しないとアイテムを公開できません。"
+            desc: "Chrome Web Store Developer Dashboard にログインして登録料 $5 を決済。アカウントタブで「連絡先メールアドレス」を認証しないとアイテムを公開できない"
           },
           {
             title: "Manifest V3（`manifest_version: 3`）準拠の `.zip` を構築",
-            desc: "**`manifest.json` がZIPのルート直下** に来るように圧縮します（フォルダごと圧縮して1階層深くなるとアップロードエラー）。Service Worker（`background.service_worker`）を使用し、外部CDNからの `<script>` 読み込みは一切排除します。"
+            desc: "**`manifest.json` がZIPのルート直下** に来るように圧縮する（フォルダごと圧縮して1階層深くなるとアップロードエラー）。Service Worker（`background.service_worker`）を使用し、外部CDNからの `<script>` 読み込みは一切排除する"
           },
           {
             title: "権限は `activeTab` を優先し、`host_permissions` は最小限に",
-            desc: "`<all_urls>` や `*://*/*`、`tabs`、`scripting` などの強い権限を含めると手動審査キューに入り日数が延びます。クリック時のみ動作するなら `activeTab` を使うのが最速通過の鉄則です。"
+            desc: "`<all_urls>` や `*://*/*`、`tabs`、`scripting` などの強い権限を含めると手動審査キューに入り日数が延ぶ。クリック時のみ動作するなら `activeTab` を使うのが最速通過の鉄則だ"
           }
         ],
         code: {
@@ -46,7 +46,7 @@ window.STORE_MANUAL_EXTS = [
   "manifest_version": 3,
   "name": "Quick Spec Capture",
   "version": "1.0.0",
-  "description": "選択したWebページの仕様表を1クリックでMarkdownに変換します。",
+  "description": "選択したWebページの仕様表を1クリックでMarkdownに変換する。",
   "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
   "action": { "default_popup": "popup.html" },
   "background": { "service_worker": "background.js", "type": "module" },
@@ -113,17 +113,17 @@ cd dist && zip -r ../extension-mv3.zip . -x "*.DS_Store" "*.map"`
             {
               id: "1",
               title: "不要なソースマップ(.map)やテストファイルをZIPに含めない",
-              body: "ZIP内に使っていないスクリプトや `eval()`・外部URL文字列が残っていると自動セキュリティチェックで警告・リジェクトされます。ビルド成果物だけをクリーンに圧縮してください。"
+              body: "ZIP内に使っていないスクリプトや `eval()`・外部URL文字列が残っていると自動セキュリティチェックで警告・リジェクトされる。ビルド成果物だけをクリーンに圧縮してください"
             },
             {
               id: "2",
               title: "権限ごとに「なぜ必要か」を具体記述",
-              body: "使っていない権限を1つでも `manifest.json` に残すと「過剰な権限（Broad/Unused permissions）」で確実にリジェクトされます。提出前に必ず全権限のコード利用箇所を棚卸ししましょう。"
+              body: "使っていない権限を1つでも `manifest.json` に残すと「過剰な権限（Broad/Unused permissions）」で確リジェクトされる。提出前に必ず全権限のコード利用箇所を棚卸ししよう"
             },
             {
               id: "3",
               title: "ストア画像は 128×128 アイコンと 1280×800 スクショを用意",
-              body: "必須アセットはストアアイコン（128×128px）、スクリーンショット（1280×800px または 640×400px・最低1枚）、小型プロモーションタイル（440×280px）です。"
+              body: "必須アセットはストアアイコン（128×128px）、スクリーンショット（1280×800px または 640×400px・最低1枚）、小型プロモーションタイル（440×280px）だ"
             }
           ]
         }
@@ -133,19 +133,19 @@ cd dist && zip -r ../extension-mv3.zip . -x "*.DS_Store" "*.map"`
         label: "プライバシー審査・課金",
         heading: "2. プライバシー実践・単一目的宣言 ＆ 外部課金連携",
         intro:
-          "Chrome Web Storeで最もリジェクトが多いのが「プライバシー」タブの入力不備です。また Chrome Web Store 公式課金は廃止されているため、収益化は外部決済サービスで行います。",
+          "Chrome Web Storeで最もリジェクトが多いのが「プライバシー」タブの入力不備だ。また Chrome Web Store 公式課金は廃止されているため、収益化は外部決済サービスで行う",
         steps: [
           {
             title: "単一目的（Single Purpose）を1〜2文で明確に定義",
-            desc: "「いろいろな便利機能」のような曖昧な表現はNG。「現在開いているWebページのHTMLテーブルをMarkdownへ変換・コピーする」のように単一の明確な目的を記載します。"
+            desc: "「いろいろな便利機能」のような曖昧な表現はNG。「現在開いているWebページのHTMLテーブルをMarkdownへ変換・コピーする」のように単一の明確な目的を記載する"
           },
           {
             title: "リモートコード不使用の宣誓 ＆ データ使用チェック",
-            desc: "外部サーバーからJSコードを取得して実行する行為は厳禁（JSONデータの取得やAPI通信はOK）。ユーザーデータを扱う場合はデータ種別チェック＋プライバシーポリシーURLが必須です。"
+            desc: "外部サーバーからJSコードを取得して実行する行為は厳禁（JSONデータの取得やAPI通信はOK）。ユーザーデータを扱う場合はデータ種別チェック＋プライバシーポリシーURLが必須だ"
           },
           {
             title: "拡張機能の課金は Stripe / ExtensionPay / Lemon Squeezy で実装",
-            desc: "Chrome Web Storeはアプリストアと異なり外部決済への制限がなく、手数料も0%（決済代行手数料のみ）です。個人開発なら **ExtensionPay**（Stripeラッパー）や **Lemon Squeezy（ライセンスキー発行）** が最短で組み込めます。"
+            desc: "Chrome Web Storeはアプリストアと異なり外部決済への制限がなく、手数料も0%（決済代行手数料のみ）だ。個人開発なら **ExtensionPay**（Stripeラッパー）や **Lemon Squeezy（ライセンスキー発行）** が最短で組み込める"
           }
         ],
         screen: {
@@ -202,17 +202,17 @@ cd dist && zip -r ../extension-mv3.zip . -x "*.DS_Store" "*.map"`
             {
               id: "1",
               title: "無関係な複数機能を詰め込むと「単一目的違反」",
-              body: "「タブ整理＋広告ブロック＋スクリーンショット」のように目的が散らばる拡張はリジェクト対象です。機能同士が1つの明確なゴールに統合されている説明を書いてください。"
+              body: "「タブ整理＋広告ブロック＋スクリーンショット」のように目的が散らばる拡張はリジェクト対象だ。機能同士が1つの明確なゴールに統合されている説明を書いてください"
             },
             {
               id: "2",
               title: "正当化は「何のタイミングで何に使うか」を英語で簡潔に",
-              body: "日本語でも提出できますが、英語で「ユーザー操作時のみ実行」「データはローカル完結」と明記すると審査官の理解が早く差し戻しを防げます。"
+              body: "日本語でも提出できるが、英語で「ユーザー操作時のみ実行」「データはローカル完結」と明記すると審査官の理解が早く差し戻しを防げる"
             },
             {
               id: "3",
               title: "「はい、リモートコードを使用」にチェックすると原則リジェクト",
-              body: "Google Analyticsの外部タグ読込やCDNのJS読込はMV3で禁止されています。ライブラリはすべてローカルバンドルし、分析が必要なら Measurement Protocol API（fetch送信）を使います。"
+              body: "Google Analyticsの外部タグ読込やCDNのJS読込はMV3で禁止されている。ライブラリはすべてローカルバンドルし、分析が必要なら Measurement Protocol API（fetch送信）を使う"
             }
           ]
         }
@@ -230,7 +230,7 @@ cd dist && zip -r ../extension-mv3.zip . -x "*.DS_Store" "*.map"`
     feeBadge: "$0（完全無料）",
     badges: ["登録料完全無料", "Chrome ZIPそのまま流用可", "Edgeデバイス間同期"],
     summary:
-      "Chromeと同じChromiumベースのため、Chrome Web Store向けに作ったManifest V3 `.zip` を原則そのまま無改変で提出可能！登録料は完全無料（$0）で、法人PC・WindowsユーザーへのリーチとEdgeアカウント同期の恩恵が大きいです。",
+      "Chromeと同じChromiumベースのため、Chrome Web Store向けに作ったManifest V3 `.zip` を原則そのまま無改変で提出可能！登録料は完全無料（$0）で、法人PC・WindowsユーザーへのリーチとEdgeアカウント同期の恩恵が大きい",
     quickFacts: [
       { label: "登録費", value: "$0（完全無料）" },
       { label: "審査目安", value: "通常 1〜7営業日" },
@@ -242,19 +242,19 @@ cd dist && zip -r ../extension-mv3.zip . -x "*.DS_Store" "*.map"`
         label: "無料登録・Chrome流用申請",
         heading: "1. Partner Center 無料登録 ＆ Chrome MV3 ZIP のそのまま申請",
         intro:
-          "Microsoft Store 開発者アカウントと同じ Partner Center から「Microsoft Edge」プログラムを無料で有効化できます。Chrome拡張を作ったら、同じZIPでEdge Add-onsにも必ず出しておきましょう。",
+          "Microsoft Store 開発者アカウントと同じ Partner Center から「Microsoft Edge」プログラムを無料で有効化できる。Chrome拡張を作ったら、同じZIPでEdge Add-onsにも必ず出しておきましょう",
         steps: [
           {
             title: "Partner Center で「Microsoft Edge」プログラムに無料登録",
-            desc: "Microsoftアカウントで Partner Center にサインインし、Microsoft Edge プログラムを有効化（$0・クレカ不要）。法人・個人どちらでも即登録できます。"
+            desc: "Microsoftアカウントで Partner Center にサインインし、Microsoft Edge プログラムを有効化（$0・クレカ不要）。法人・個人どちらでも即登録できる"
           },
           {
             title: "Chrome用 Manifest V3 `.zip` をそのままアップロード",
-            desc: "`chrome.*` APIや `manifest_version: 3` はEdgeでも完全互換です。ただし `chrome.identity.getAuthToken()`（Googleアカウント専用）や `chrome://` 固定URLがある箇所だけは `edge://` フォールバックや OAuth `launchWebAuthFlow()` に切り替えます。"
+            desc: "`chrome.*` APIや `manifest_version: 3` はEdgeでも完全互換だ。ただし `chrome.identity.getAuthToken()`（Googleアカウント専用）や `chrome://` 固定URLがある箇所だけは `edge://` フォールバックや OAuth `launchWebAuthFlow()` に切り替える"
           },
           {
             title: "審査メモ（Certification Notes）を丁寧に記入して提出",
-            desc: "Edge Add-onsの審査では「拡張機能の具体的な動作確認手順（どのURLを開き、どのボタンを押すとどうなるか）」を Certification Notes に書くことで審査スピードが大幅に上がります。GitHub Actions からの自動公開（Edge Publish API v1.1）にも対応しています。"
+            desc: "Edge Add-onsの審査では「拡張機能の具体的な動作確認手順（どのURLを開き、どのボタンを押すとどうなるか）」を Certification Notes に書くことで審査スピードが大幅に上がる。GitHub Actions からの自動公開（Edge Publish API v1.1）にも対応している"
           }
         ],
         code: {
@@ -325,17 +325,17 @@ function isRestrictedUrl(url = "") {
             {
               id: "1",
               title: "企業ユーザーはChrome Web StoreをブロックしてEdge公式のみ許可していることが多い",
-              body: "「EdgeでもChrome Web Storeから入れられるから不要」と思われがちですが、日本の法人PCではEdge Add-onsのみ許可＋Microsoftアカウント同期が標準のため、Edge公式公開はビジネス層獲得に直結します。"
+              body: "「EdgeでもChrome Web Storeから入れられるから不要」と思われがちだが、日本の法人PCではEdge Add-onsのみ許可＋Microsoftアカウント同期が標準のため、Edge公式公開はビジネス層獲得に直結する"
             },
             {
               id: "2",
               title: "説明文に「Chrome」と残したまま提出しない",
-              body: "Chrome Web Storeの説明文をコピペして「Chromeのツールバーから〜」と書いたままだと、メタデータ不備で差し戻されることがあります。「Microsoft Edge」または「ブラウザ」へ書き換えましょう。"
+              body: "Chrome Web Storeの説明文をコピペして「Chromeのツールバーから〜」と書いたままだと、メタデータ不備で差し戻されることがある。「Microsoft Edge」または「ブラウザ」へ書き換えましょう"
             },
             {
               id: "3",
               title: "ロゴサイズ 300×300px だけ別途書き出しておく",
-              body: "Chromeは128×128pxですが、Edge Add-onsは 300×300px（または128×128pxのロゴ＋440×280pxプロモタイル）を要求します。元のSVG/高解像度PNGから300px版を作っておくとスムーズです。"
+              body: "Chromeは128×128pxだが、Edge Add-onsは 300×300px（または128×128pxのロゴ＋440×280pxプロモタイル）を要求する。元のSVG/高解像度PNGから300px版を作っておくとスムーズだ"
             }
           ]
         }
@@ -353,7 +353,7 @@ function isRestrictedUrl(url = "") {
     feeBadge: "$0（完全無料）",
     badges: ["gecko.id 必須 (MV3)", "ソースコード提出義務", "web-ext 自動検証"],
     summary:
-      "登録料無料（$0）で、一般公開（Listed）と自己配布向け署名のみ（Unlisted）を選べます。Chromeからの移植では **MV3での `gecko.id` 必須化** と **ビルド済みコードの元ソース提出義務** が最大の注意点です。",
+      "登録料無料（$0）で、一般公開（Listed）と自己配布向け署名のみ（Unlisted）を選べる。Chromeからの移植では **MV3での `gecko.id` 必須化** と **ビルド済みコードの元ソース提出義務** が最大の注意点だ",
     quickFacts: [
       { label: "登録費", value: "$0（完全無料）" },
       { label: "審査目安", value: "自動署名 数分〜 / 手動数日" },
@@ -365,19 +365,19 @@ function isRestrictedUrl(url = "") {
         label: "gecko.id ＆ web-ext",
         heading: "1. Firefox固有 Manifest V3 設定（gecko.id）＆ `web-ext` 検証",
         intro:
-          "FirefoxのManifest V3はChromeと細部が異なります。特に **AMOはMV3拡張へ自動でIDを割り当てない** ため、`browser_specific_settings.gecko.id` の明記が絶対に必要です。",
+          "FirefoxのManifest V3はChromeと細部が異なる。特に **AMOはMV3拡張へ自動でIDを割り当てない** ため、`browser_specific_settings.gecko.id` の明記が絶対に必要だ",
         steps: [
           {
             title: "AMO Developer Hub に無料登録（Mozillaアカウント＋2FA）",
-            desc: "addons.mozilla.org の Add-on Developer Hub にサインインし、2段階認証を有効化します。登録料は完全無料です。"
+            desc: "addons.mozilla.org の Add-on Developer Hub にサインインし、2段階認証を有効化する。登録料は完全無料だ"
           },
           {
             title: "`manifest.json` に `browser_specific_settings.gecko.id` を追加",
-            desc: "メールアドレス形式（例: `myapp@example.com`）またはUUID形式で固有IDを宣言します。またバックグラウンド処理は、Firefox互換性を高めるため `background.scripts`（イベントページ）を使うか、対応バージョンの `strict_min_version` を明示します。"
+            desc: "メールアドレス形式（例: `myapp@example.com`）またはUUID形式で固有IDを宣言する。またバックグラウンド処理は、Firefox互換性を高めるため `background.scripts`（イベントページ）を使うか、対応バージョンの `strict_min_version` を明示する"
           },
           {
             title: "`npx web-ext lint` で提出前に自動リントチェック",
-            desc: "Mozilla公式CLIの `web-ext lint` を実行すれば、禁止された `innerHTML` の動的代入・マニフェスト構文エラー・未対応APIをアップロード前にすべて検出できます。"
+            desc: "Mozilla公式CLIの `web-ext lint` を実行すれば、禁止された `innerHTML` の動的代入・マニフェスト構文エラー・未対応APIをアップロード前にすべて検出できる"
           }
         ],
         code: {
@@ -457,17 +457,17 @@ npx web-ext sign --channel=listed --api-key=$AMO_JWT_ISSUER --api-secret=$AMO_JW
             {
               id: "1",
               title: "一般ユーザー向けは「On this site (Listed)」を選択",
-              body: "addons.mozilla.org の検索結果に表示され、Firefoxの自動アップデート機構もMozilla側がホスティングしてくれます。"
+              body: "addons.mozilla.org の検索結果に表示され、Firefoxの自動アップデート機構もMozilla側がホスティングしてくれる"
             },
             {
               id: "2",
               title: "社内ツール・ベータ配布は「On your own (Unlisted)」が超便利",
-              body: "Firefoxは未署名拡張の通常インストールを禁止していますが、Unlistedで署名済み `.xpi` を取得すれば自社サイトや社内ポータルから安全に配布できます。"
+              body: "Firefoxは未署名拡張の通常インストールを禁止しているが、Unlistedで署名済み `.xpi` を取得すれば自社サイトや社内ポータルから安全に配布できる"
             },
             {
               id: "3",
               title: "Chrome版と1つのコードベースでビルド出力を分けるのが定石",
-              body: "Vite / Webpack / WXT / Plasmo などのビルド時に、`dist-chrome/manifest.json` と `dist-firefox/manifest.json`（`gecko.id`付き）を自動生成する構成にしておくと3ブラウザ同時リリースが1コマンドで終わります。"
+              body: "Vite / Webpack / WXT / Plasmo などのビルド時に、`dist-chrome/manifest.json` と `dist-firefox/manifest.json`（`gecko.id`付き）を自動生成する構成にしておくと3ブラウザ同時リリースが1コマンドで終わる"
             }
           ]
         }
@@ -477,19 +477,19 @@ npx web-ext sign --channel=listed --api-key=$AMO_JWT_ISSUER --api-secret=$AMO_JW
         label: "ソースコード提出・審査",
         heading: "2. ソースコード提出義務（最重要）＆ 審査突破のポイント",
         intro:
-          "Chrome/EdgeにはないFirefox AMO最大の独自ルールが **ソースコード提出義務** です。TypeScript・React・Vite・Webpack等でトランスパイル・圧縮（minify）している場合、元のソース一式とビルド手順の提出が必須になります。",
+          "Chrome/EdgeにはないFirefox AMO最大の独自ルールが **ソースコード提出義務** だ。TypeScript・React・Vite・Webpack等でトランスパイル・圧縮（minify）している場合、元のソース一式とビルド手順の提出が必須になる",
         steps: [
           {
             title: "圧縮・トランスパイルしている場合は「Yes」を選びソースZIPを添付",
-            desc: "提出ウィザードで「Do You Need to Submit Source Code?」と聞かれます。バンドラやminifyを使っているのに「No」を選ぶと人間レビューで即リジェクトされます。`node_modules` や `.git` を除いた元ソースZIPを添付しましょう。"
+            desc: "提出ウィザードで「Do You Need to Submit Source Code?」と聞かれる。バンドラやminifyを使っているのに「No」を選ぶと人間レビューで即リジェクトされる。`node_modules` や `.git` を除いた元ソースZIPを添付しよう。"
           },
           {
             title: "再現可能なビルド手順（Nodeバージョン・コマンド）を明記",
-            desc: "MozillaのレビュアーがLinux環境でソースから再ビルドし、提出ZIPと中身が一致するか確認します。`Node.js v22.x / npm ci && npm run build:firefox` と出力先パスを `README_BUILD.md` と審査メモに明記します。"
+            desc: "MozillaのレビュアーがLinux環境でソースから再ビルドし、提出ZIPと中身が一致するか確認する。`Node.js v22.x / npm ci && npm run build:firefox` と出力先パスを `README_BUILD.md` と審査メモに明記する"
           },
           {
             title: "`innerHTML` の代わりに `textContent` / DOM API を使う",
-            desc: "Firefoxの審査はXSS対策が非常に厳格です。外部データや変数を `innerHTML` に流し込むコードは自動警告・手動差し戻しの定番なので、`document.createElement` と `textContent` で安全にDOM構築してください。"
+            desc: "Firefoxの審査はXSS対策が厳格だ。外部データや変数を `innerHTML` に流し込むコードは自動警告・手動差し戻しの定番なので、`document.createElement` と `textContent` で安全にDOM構築してください"
           }
         ],
         screen: {
@@ -546,17 +546,17 @@ npx web-ext sign --channel=listed --api-key=$AMO_JWT_ISSUER --api-secret=$AMO_JW
             {
               id: "1",
               title: "素のVanilla JS（未圧縮）ならソース提出不要で最速通過",
-              body: "小〜中規模の拡張機能であれば、あえて難読化・圧縮せずに読みやすいES Modulesのまま提出すると「ソース提出不要」となり、自動審査で数分で署名完了することもあります。"
+              body: "小〜中規模の拡張機能であれば、あえて難読化・圧縮せずに読みやすいES Modulesのまま提出すると「ソース提出不要」となり、自動審査で数分で署名完了することもある"
             },
             {
               id: "2",
               title: "lockファイル（package-lock.json）を必ず同梱する",
-              body: "レビュアー環境で依存パッケージのバージョンが変わってビルド結果が食い違うのを防ぐため、`package-lock.json` と正確なNodeバージョン指定を必ず含めてください。"
+              body: "レビュアー環境で依存パッケージのバージョンが変わってビルド結果が食い違うのを防ぐため、`package-lock.json` と正確なNodeバージョン指定を必ず含めてください"
             },
             {
               id: "3",
               title: "コードの意図的な難読化（Obfuscator）は全面禁止",
-              body: "通常のMinify（Terser/esbuild）は元ソース提出で許可されますが、暗号化・制御フロー平坦化などの意図的な難読化はMozillaポリシー違反で即却下されます。"
+              body: "通常のMinify（Terser/esbuild）は元ソース提出で許可されるが、暗号化・制御フロー平坦化などの意図的な難読化はMozillaポリシー違反で即却下される"
             }
           ]
         }

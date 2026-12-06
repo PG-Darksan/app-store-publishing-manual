@@ -99,8 +99,8 @@ window.REJECTION_CASES = [
     code: "Production Access Denied",
     severity: "high",
     title: "クローズドテスト14日満了後に「テストが不十分」で本番アクセス却下",
-    cause: "12人がオプトインしただけで実際の起動・操作ログがほぼ無く、14日間にアップデートもフィードバック反映も行われていない。または申請フォームの回答が「問題なくテストしました」等の1行のみ。",
-    fix: "テスターには14日間の中で複数回起動して全画面を触ってもらい、最低1〜2回は軽微な改善（UI微調整・バグ修正等）のバージョン更新を実施する。本番アクセス申請では「募集方法」「得られた具体的意見3点」「修正した内容」を具体的に記入する。",
+    cause: "12人がオプトインしただけで実際の起動・操作ログがほぼ無く、14日間にアップデートもフィードバック反映も行われていない。または申請フォームの回答が「問題なくテストしました」等の1行のみ",
+    fix: "テスターには14日間の中で複数回起動して全画面を触ってもらい、最低1〜2回は軽微な改善（UI微調整・バグ修正等）のバージョン更新を実施する。本番アクセス申請では「募集方法」「得られた具体的意見3点」「修正した内容」を具体的に記入する",
     appeal: `We recruited 18 real Android users via our developer community and beta group. Over the 14-day period, testers actively tested onboarding, offline sync, and settings across Android 14–16 devices. Based on tester feedback, we released v1.0.2 and v1.0.3 to fix dark-mode contrast issues, improve startup speed, and resolve an edge-case crash on rotation. Crash-free rate is now 99.8% and all reported issues are closed.`
   },
   {
@@ -111,8 +111,8 @@ window.REJECTION_CASES = [
     code: "Data Safety Mismatch",
     severity: "high",
     title: "データセーフティ宣言とSDK自動収集データの不一致",
-    cause: "「ユーザーデータを収集しない」と申告したにもかかわらず、Firebase Analytics・Crashlytics・AdMob・Sentry などのSDKが内部で広告IDやデバイスID、クラッシュログを送信しておりGoogleの自動解析で検出された。",
-    fix: "導入している全SDKの公式Data Safety開示ガイドを確認し、「デバイスのIDやその他のID」「クラッシュログ」「診断情報」の収集を正直にチェック。「転送中に暗号化」も実態に合わせてONにし、プライバシーポリシー本文にも明記する。",
+    cause: "「ユーザーデータを収集しない」と申告したにもかかわらず、Firebase Analytics・Crashlytics・AdMob・Sentry などのSDKが内部で広告IDやデバイスID、クラッシュログを送信しておりGoogleの自動解析で検出された",
+    fix: "導入している全SDKの公式Data Safety開示ガイドを確認し、「デバイスのIDやその他のID」「クラッシュログ」「診断情報」の収集を正直にチェック。「転送中に暗号化」も実態に合わせてONにし、プライバシーポリシー本文にも明記する",
     appeal: `Updated our Data Safety declaration to accurately reflect diagnostic logs and device identifiers collected automatically by Firebase Crashlytics / Analytics. Our privacy policy at https://example.com/privacy has also been updated to match.`
   },
   {
@@ -123,8 +123,8 @@ window.REJECTION_CASES = [
     code: "User Data — Account Deletion",
     severity: "high",
     title: "アカウント削除用Web URLの未設置・または機能不備",
-    cause: "アプリ内でアカウント作成できるのに、アプリ内の削除ボタンしかなく「アンインストール後でもWebブラウザから削除依頼できるURL」がPlay Consoleに登録されていない（またはリンク先が汎用トップページ）。",
-    fix: "専用ページ（例: `/account-deletion`）を公開し、「アプリ名・開発者名」「削除手順」「削除されるデータと保持期間」を明記した上でPlay Consoleのアカウント削除URL欄に登録する。",
+    cause: "アプリ内でアカウント作成できるのに、アプリ内の削除ボタンしかなく「アンインストール後でもWebブラウザから削除依頼できるURL」がPlay Consoleに登録されていない（またはリンク先が汎用トップページ）",
+    fix: "専用ページ（例: `/account-deletion`）を公開し、「アプリ名・開発者名」「削除手順」「削除されるデータと保持期間」を明記した上でPlay Consoleのアカウント削除URL欄に登録する",
     appeal: `Added both an in-app account deletion option (Settings > Account > Delete Account) and a dedicated web deletion page at https://example.com/delete-account clearly detailing deleted data types and retention policy.`
   },
   {
@@ -135,8 +135,8 @@ window.REJECTION_CASES = [
     code: "Foreground Service / Sensitive Permission",
     severity: "med",
     title: "FOREGROUND_SERVICE や全ファイルアクセス権限の正当性不足",
-    cause: "Android 15/16世代では `FOREGROUND_SERVICE_*` の種類宣言が厳格化されており、単なる定期同期や不要な常駐に使うと拒否される。デモ動画が未提出・非公開リンクの場合も即リジェクト。",
-    fix: "定期同期は `WorkManager` へ置き換えて権限を削除する。音声再生やタイマーなど正当な用途で残す場合は、実際の通知表示とユーザー操作を撮影したYouTube限定公開動画URLを提出する。",
+    cause: "Android 15/16世代では `FOREGROUND_SERVICE_*` の種類宣言が厳格化されており、単なる定期同期や不要な常駐に使うと拒否される。デモ動画が未提出・非公開リンクの場合も即リジェクト",
+    fix: "定期同期は `WorkManager` へ置き換えて権限を削除する。音声再生やタイマーなど正当な用途で残す場合は、実際の通知表示とユーザー操作を撮影したYouTube限定公開動画URLを提出する",
     appeal: `Removed unnecessary FOREGROUND_SERVICE_DATA_SYNC permission and migrated background sync to WorkManager. For media playback, we attached an unlisted YouTube demo video demonstrating the persistent user-visible notification.`
   },
   {
@@ -147,8 +147,8 @@ window.REJECTION_CASES = [
     code: "Guideline 2.1 — App Completeness",
     severity: "high",
     title: "クラッシュ・IPv6/ネットワーク環境不具合・デモアカウント不備",
-    cause: "審査官のテスト環境（iPad互換モード・IPv6のみ・初回権限拒否状態など）でクラッシュ、またはログイン必須なのにテストアカウントが未記入／メール認証コード(OTP)が必要でログインできなかった。",
-    fix: "審査専用アカウントは必ず2FA・メール認証を免除し、サンプルデータが入った状態で用意する。位置情報やカメラ権限を「許可しない」にしても落ちないか、iPadでレイアウト崩れやボタン押下不能が起きないか実機検証する。",
+    cause: "審査官のテスト環境（iPad互換モード・IPv6のみ・初回権限拒否状態など）でクラッシュ、またはログイン必須なのにテストアカウントが未記入／メール認証コード(OTP)が必要でログインできなかった",
+    fix: "審査専用アカウントは必ず2FA・メール認証を免除し、サンプルデータが入った状態で用意する。位置情報やカメラ権限を「許可しない」にしても落ちないか、iPadでレイアウト崩れやボタン押下不能が起きないか実機検証する",
     appeal: `Hello App Review Team,
 Thank you for your feedback. We have fixed the crash when camera permission is denied and verified full functionality on iPad compatibility mode (iOS 26).
 Demo Account (no 2FA required):
@@ -164,8 +164,8 @@ Steps to test: Sign in -> Open "Workspace" tab -> Tap "+" to create a note.`
     code: "Guideline 4.2 — Minimum Functionality",
     severity: "high",
     title: "Webサイトのラッパーのみ・機能不足（Minimum Functionality）",
-    cause: "WebViewで自社サイトを表示しているだけ、あるいは静的テキストを並べるだけで「Safariで見るのと変わらない」と判断された。",
-    fix: "ネイティブUIナビゲーション、オフラインキャッシュ、プッシュ通知、ウィジェット、ローカルデータ保存・エクスポート、Haptics、ネイティブ共有シートなど、iOSアプリならではの体験を組み込む。",
+    cause: "WebViewで自社サイトを表示しているだけ、あるいは静的テキストを並べるだけで「Safariで見るのと変わらない」と判断された",
+    fix: "ネイティブUIナビゲーション、オフラインキャッシュ、プッシュ通知、ウィジェット、ローカルデータ保存・エクスポート、Haptics、ネイティブ共有シートなど、iOSアプリならではの体験を組み込む",
     appeal: `Thank you for reviewing our app. In this update, we added native offline storage (CoreData/SQLite), native Home Screen Widgets, biometric Face ID lock, and native iOS Share Sheet integration so users can work fully offline beyond what Safari provides.`
   },
   {
@@ -176,8 +176,8 @@ Steps to test: Sign in -> Open "Workspace" tab -> Tap "+" to create a note.`
     code: "Guideline 3.1.1 & 3.1.2 — In-App Purchase",
     severity: "high",
     title: "外部決済への誘導文言・復元ボタン欠如・利用規約リンク不足",
-    cause: "アプリ内からStripe決済ページへのボタンを無許可で置いた、またはStoreKit 2実装済みだが「購入を復元」ボタンがない・自動更新の価格と期間および利用規約(EULA)/プライバシーポリシーへのリンクがペイウォール画面に見当たらない。",
-    fix: "デジタル機能解放はStoreKit 2で実装し（日本MSCA外部リンク制度を正式申請する場合を除く）、ペイウォール画面に「金額・更新周期」「購入を復元（AppStore.sync）」「利用規約」「プライバシーポリシー」の4点を明確に配置する。",
+    cause: "アプリ内からStripe決済ページへのボタンを無許可で置いた、またはStoreKit 2実装済みだが「購入を復元」ボタンがない・自動更新の価格と期間および利用規約(EULA)/プライバシーポリシーへのリンクがペイウォール画面に見当たらない",
+    fix: "デジタル機能解放はStoreKit 2で実装し（日本MSCA外部リンク制度を正式申請する場合を除く）、ペイウォール画面に「金額・更新周期」「購入を復元（AppStore.sync）」「利用規約」「プライバシーポリシー」の4点を明確に配置する",
     appeal: `We updated the subscription screen to clearly display billing frequency, renewal terms, a working "Restore Purchases" button powered by AppStore.sync(), and tappable links to both our Terms of Use (EULA) and Privacy Policy.`
   },
   {
@@ -188,8 +188,8 @@ Steps to test: Sign in -> Open "Workspace" tab -> Tap "+" to create a note.`
     code: "Guideline 5.1.1(v) — Account Deletion & Privacy",
     severity: "high",
     title: "アプリ内からのアカウント削除機能なし・または強制ログイン",
-    cause: "アカウント登録できるのにアプリ内からアカウント削除できない（問い合わせメール送信のみはNG）、あるいはログインしなくても使える機能なのに起動直後に会員登録を強制している。",
-    fix: "設定画面に即座にアカウント削除を実行できるUIを実装する。また、アカウント不要で試せる基本機能がある場合は「ログインせずに試す（ゲストモード）」を用意する。",
+    cause: "アカウント登録できるのにアプリ内からアカウント削除できない（問い合わせメール送信のみはNG）、あるいはログインしなくても使える機能なのに起動直後に会員登録を強制している",
+    fix: "設定画面に即座にアカウント削除を実行できるUIを実装する。また、アカウント不要で試せる基本機能がある場合は「ログインせずに試す（ゲストモード）」を用意する",
     appeal: `We implemented immediate self-service account deletion inside Settings > Account > Delete Account (with a confirmation dialog that permanently deletes user records from our server). Users can also browse core features without signing in.`
   },
   {
@@ -200,8 +200,8 @@ Steps to test: Sign in -> Open "Workspace" tab -> Tap "+" to create a note.`
     code: "Guideline 4.8 — Sign in with Apple",
     severity: "med",
     title: "Google / LINEログイン実装時に Sign in with Apple を併設していない",
-    cause: "第三者SNSログイン（Google・X・LINE・Facebook等）を提供しているにもかかわらず、同等の選択肢として「Sign in with Apple」を用意していない。",
-    fix: "XcodeのSigning & Capabilitiesで `Sign in with Apple` を有効化し、他のSNSログインボタンと同じサイズ・視認性で配置する（メール＋パスワードのみの認証なら不要）。",
+    cause: "第三者SNSログイン（Google・X・LINE・Facebook等）を提供しているにもかかわらず、同等の選択肢として「Sign in with Apple」を用意していない",
+    fix: "XcodeのSigning & Capabilitiesで `Sign in with Apple` を有効化し、他のSNSログインボタンと同じサイズ・視認性で配置する（メール＋パスワードのみの認証なら不要）",
     appeal: `We have integrated Sign in with Apple alongside Google Sign-In using the official ASAuthorizationAppleIDButton, supporting Private Email Relay and automatic account cleanup upon deletion.`
   },
   {
@@ -212,8 +212,8 @@ Steps to test: Sign in -> Open "Workspace" tab -> Tap "+" to create a note.`
     code: "Policy 10.2 — Security & Crash / WACK Failure",
     severity: "high",
     title: "起動時クラッシュ・Win32サイレントインストール失敗",
-    cause: "テスト環境（クリーンなWindows 11）でランタイム（VC++ Redistributable / WebView2 / .NET）が不足して起動しない、またはWin32 `.exe` 登録時にサイレント引数が効かずインストーラーUIが出て止まった。",
-    fix: "MSIXパッケージ内に必要なランタイム（Self-containedビルド）または `PackageDependency` を明示し、クリーンなWindows Sandbox上で起動＋WACK（Windows App Certification Kit）合格を確認する。",
+    cause: "テスト環境（クリーンなWindows 11）でランタイム（VC++ Redistributable / WebView2 / .NET）が不足して起動しない、またはWin32 `.exe` 登録時にサイレント引数が効かずインストーラーUIが出て止まった",
+    fix: "MSIXパッケージ内に必要なランタイム（Self-containedビルド）または `PackageDependency` を明示し、クリーンなWindows Sandbox上で起動＋WACK（Windows App Certification Kit）合格を確認する",
     appeal: `We bundled the self-contained runtime inside the MSIX package and verified clean installation, launch, and uninstall on Windows 11 24H2 with Windows App Certification Kit (WACK) passing 100%.`
   },
   {
@@ -224,8 +224,8 @@ Steps to test: Sign in -> Open "Workspace" tab -> Tap "+" to create a note.`
     code: "Policy 10.5 — Privacy Policy & runFullTrust",
     severity: "med",
     title: "プライバシーポリシー未記載・または runFullTrust 権限の説明不足",
-    cause: "インターネット通信機能があるのにストア掲載情報とアプリ内のどちらかにプライバシーポリシーリンクがない。また `runFullTrust` を要求する理由が認定メモに書かれていない。",
-    fix: "Partner Centerのストア掲載情報とアプリ内「バージョン情報」画面の両方にHTTPSのプライバシーポリシーURLを設置し、認定メモに `runFullTrust` の具体的な必要理由を記載する。",
+    cause: "インターネット通信機能があるのにストア掲載情報とアプリ内のどちらかにプライバシーポリシーリンクがない。また `runFullTrust` を要求する理由が認定メモに書かれていない",
+    fix: "Partner Centerのストア掲載情報とアプリ内「バージョン情報」画面の両方にHTTPSのプライバシーポリシーURLを設置し、認定メモに `runFullTrust` の具体的な必要理由を記載する",
     appeal: `Added an accessible HTTPS Privacy Policy link in both Partner Center listing and the in-app About dialog. The runFullTrust capability is required solely to open and save user-selected local project files.`
   },
   {
@@ -236,8 +236,8 @@ Steps to test: Sign in -> Open "Workspace" tab -> Tap "+" to create a note.`
     code: "Policy 11.1 / 11.11 — Metadata & IARC Rating",
     severity: "med",
     title: "スクリーンショット不一致・年齢レーティング（IARC）の申告漏れ",
-    cause: "アプリ内でユーザー投稿やWebコンテンツ閲覧・外部リンク・課金があるのにIARCアンケートで「いいえ」と答えた、または他OSのスクリーンショットを使い回した。",
-    fix: "実際のWindows版アプリ画面のスクリーンショット（1366×768以上推奨）を撮影し、IARCアンケートの「デジタル購入」「ユーザー間のやり取り」を正確に申告し直す。",
+    cause: "アプリ内でユーザー投稿やWebコンテンツ閲覧・外部リンク・課金があるのにIARCアンケートで「いいえ」と答えた、または他OSのスクリーンショットを使い回した",
+    fix: "実際のWindows版アプリ画面のスクリーンショット（1366×768以上推奨）を撮影し、IARCアンケートの「デジタル購入」「ユーザー間のやり取り」を正確に申告し直す",
     appeal: `Replaced all store screenshots with genuine Windows 11 captures of v1.0.0 and updated the IARC questionnaire to accurately reflect in-app digital purchases.`
   },
   {
@@ -248,8 +248,8 @@ Steps to test: Sign in -> Open "Workspace" tab -> Tap "+" to create a note.`
     code: "Blue Argon / Broad Permissions",
     severity: "high",
     title: "過剰な権限（<all_urls> / tabs / scripting）と未使用権限の残存",
-    cause: "`manifest.json` に使っていない権限が残っている、またはクリック時だけページを読めばいいのに `<all_urls>` を要求している。プライバシー画面の権限理由が空欄または抽象的。",
-    fix: "未使用権限を完全削除し、可能なら `activeTab` や `optional_host_permissions` へダウングレード。必要な権限は「どのユーザー操作で・どのAPIのために・データを外部送信しないか」を英語で簡潔に記載する。",
+    cause: "`manifest.json` に使っていない権限が残っている、またはクリック時だけページを読めばいいのに `<all_urls>` を要求している。プライバシー画面の権限理由が空欄または抽象的",
+    fix: "未使用権限を完全削除し、可能なら `activeTab` や `optional_host_permissions` へダウングレード。必要な権限は「どのユーザー操作で・どのAPIのために・データを外部送信しないか」を英語で簡潔に記載する",
     appeal: `We replaced <all_urls> with activeTab so the extension only accesses the current page after an explicit user click on the toolbar icon. Unused "tabs" permission has been removed from manifest.json.`
   },
   {
@@ -260,8 +260,8 @@ Steps to test: Sign in -> Open "Workspace" tab -> Tap "+" to create a note.`
     code: "Manifest V3 — Remotely Hosted Code",
     severity: "high",
     title: "リモートホストコード違反（外部CDN JS・動的eval検出）",
-    cause: "HTML内に外部CDNの `<script src=\"https://...\">` が含まれている、Firebase SDKやGoogle Analyticsの旧タグがリモートスクリプトを動的ロードしようとしている、または `new Function()` / `eval()` を使用している。",
-    fix: "すべてのJSライブラリ・CSS・フォントをZIP内にローカルバンドルする。分析はMeasurement Protocolの純粋な `fetch()` JSON送信へ切り替え、`eval` 系コードや不要なバンドラchunkローダーを除去する。",
+    cause: "HTML内に外部CDNの `<script src=\"https://...\">` が含まれている、Firebase SDKやGoogle Analyticsの旧タグがリモートスクリプトを動的ロードしようとしている、または `new Function()` / `eval()` を使用している",
+    fix: "すべてのJSライブラリ・CSS・フォントをZIP内にローカルバンドルする。分析はMeasurement Protocolの純粋な `fetch()` JSON送信へ切り替え、`eval` 系コードや不要なバンドラchunkローダーを除去する",
     appeal: `All third-party libraries are now bundled locally inside the extension package. Removed all remote script references and dynamic code execution; CSP is strictly "script-src 'self'; object-src 'self'".`
   },
   {
@@ -272,8 +272,8 @@ Steps to test: Sign in -> Open "Workspace" tab -> Tap "+" to create a note.`
     code: "Edge Policy — Store Listing & Chrome Reference",
     severity: "med",
     title: "Chrome文言の残存・または動作確認手順不足による差し戻し",
-    cause: "Chrome Web Storeの説明文・スクショをそのまま流用し「Chrome拡張」「chrome://extensions」と書いてしまった、あるいは特定サイト専用拡張なのにテストURLを認定メモに書かなかった。",
-    fix: "ストア説明文・アイコン・スクショ内の「Chrome」表記を「Microsoft Edge」または「ブラウザ」へ統一し、Certification Notesにテスト可能な公開URLとステップ1-2-3を記載する。",
+    cause: "Chrome Web Storeの説明文・スクショをそのまま流用し「Chrome拡張」「chrome://extensions」と書いてしまった、あるいは特定サイト専用拡張なのにテストURLを認定メモに書かなかった",
+    fix: "ストア説明文・アイコン・スクショ内の「Chrome」表記を「Microsoft Edge」または「ブラウザ」へ統一し、Certification Notesにテスト可能な公開URLとステップ1-2-3を記載する",
     appeal: `Updated all store listing copy and screenshots to reference Microsoft Edge. Added clear step-by-step verification instructions and a public test URL in Certification Notes.`
   },
   {
@@ -284,8 +284,8 @@ Steps to test: Sign in -> Open "Workspace" tab -> Tap "+" to create a note.`
     code: "Edge Functionality — Unsupported Chrome API",
     severity: "med",
     title: "`chrome.identity.getAuthToken()` などEdge非対応APIによる機能不全",
-    cause: "Chrome専用のGoogleアカウント連携API（`getAuthToken`）やChrome独自設定URLを呼び出してエラーになり、審査官がログイン・主要機能を確認できなかった。",
-    fix: "OAuth認証はクロスブラウザ標準の `chrome.identity.launchWebAuthFlow()` へ移行し、審査前に必ず実機のMicrosoft Edge（`edge://extensions` のデベロッパーモード）で全機能を完走テストする。",
+    cause: "Chrome専用のGoogleアカウント連携API（`getAuthToken`）やChrome独自設定URLを呼び出してエラーになり、審査官がログイン・主要機能を確認できなかった",
+    fix: "OAuth認証はクロスブラウザ標準の `chrome.identity.launchWebAuthFlow()` へ移行し、審査前に必ず実機のMicrosoft Edge（`edge://extensions` のデベロッパーモード）で全機能を完走テストする",
     appeal: `Migrated OAuth flow from chrome.identity.getAuthToken() to chrome.identity.launchWebAuthFlow() and verified complete end-to-end login and feature execution on Microsoft Edge Stable.`
   },
   {
@@ -296,8 +296,8 @@ Steps to test: Sign in -> Open "Workspace" tab -> Tap "+" to create a note.`
     code: "AMO Review — Source Code Missing / Build Mismatch",
     severity: "high",
     title: "圧縮・トランスパイル済みコードの元ソース未提出・ビルド再現不能",
-    cause: "Vite/Webpack/TypeScriptでビルドしたZIPをそのまま出し、元ソースZIPを添付しなかった。または添付したが `package-lock.json` 欠如やNodeバージョン差異でレビュアー環境で同一ファイルが再現できなかった。",
-    fix: "元ソースZIP（`node_modules`除外・`package-lock.json`同梱）を必ず添付し、Ubuntu/Linux環境で `npm ci && npm run build:firefox` を実行すれば完全一致することを事前にローカル確認し、Nodeバージョンとコマンドを審査メモへ明記する。",
+    cause: "Vite/Webpack/TypeScriptでビルドしたZIPをそのまま出し、元ソースZIPを添付しなかった。または添付したが `package-lock.json` 欠如やNodeバージョン差異でレビュアー環境で同一ファイルが再現できなかった",
+    fix: "元ソースZIP（`node_modules`除外・`package-lock.json`同梱）を必ず添付し、Ubuntu/Linux環境で `npm ci && npm run build:firefox` を実行すれば完全一致することを事前にローカル確認し、Nodeバージョンとコマンドを審査メモへ明記する",
     appeal: `Attached the complete unminified source archive (excluding node_modules, including package-lock.json).
 Build environment: Ubuntu 24.04 / Node.js v22.12.0 / npm 10.9.0
 Commands:
@@ -313,8 +313,8 @@ Output directory: dist-firefox/ (matches the submitted XPI/ZIP byte-for-byte).`
     code: "AMO Security — Unsafe innerHTML / Missing gecko.id",
     severity: "high",
     title: "`innerHTML` の安全でない代入警告 ＆ MV3の `gecko.id` 未設定",
-    cause: "動的な文字列を `element.innerHTML = ...` に代入してAMOセキュリティ審査で差し戻された、またはManifest V3で `browser_specific_settings.gecko.id` を入れ忘れてアップロード失敗した。",
-    fix: "DOM生成は `document.createElement()` と `textContent` に書き換える（HTML描画が不可欠ならDOMPurify等で厳格サニタイズ）。提出前に必ず `npx web-ext lint` で警告ゼロを確認する。",
+    cause: "動的な文字列を `element.innerHTML = ...` に代入してAMOセキュリティ審査で差し戻された、またはManifest V3で `browser_specific_settings.gecko.id` を入れ忘れてアップロード失敗した",
+    fix: "DOM生成は `document.createElement()` と `textContent` に書き換える（HTML描画が不可欠ならDOMPurify等で厳格サニタイズ）。提出前に必ず `npx web-ext lint` で警告ゼロを確認する",
     appeal: `Refactored all dynamic DOM rendering to use document.createElement() and textContent instead of innerHTML, added browser_specific_settings.gecko.id in manifest.json, and confirmed 0 errors / 0 warnings via web-ext lint.`
   }
 ];

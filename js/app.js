@@ -533,13 +533,13 @@
         elVerdict.classList.remove("is-ok", "is-warn", "is-danger");
         if (effective >= 15) {
           elVerdict.classList.add("is-ok");
-          elVerdict.textContent = `安全圏（余裕 +${effective - 12}名）：途中離脱が出ても12名を下回りにくい理想的な人数です。期間中の7日目あたりで1回アップデートを挟んでおくと、${formatJpDate(applyDate)}の本番アクセス申請が一発通過しやすくなります。`;
+          elVerdict.textContent = `安全圏（余裕 +${effective - 12}名）：途中離脱が出ても12名を下回りにくい人数。7日目あたりで1回アップデートを挟むと、${formatJpDate(applyDate)}の本番アクセス申請が通りやすくなる`;
         } else if (effective >= 12) {
           elVerdict.classList.add("is-warn");
-          elVerdict.textContent = `ギリギリ合格ライン（余裕 +${effective - 12}名）：1〜2名がアンインストールまたはオプトアウトすると14日連続カウントが途切れるリスクがあります。可能ならあと${16 - effective}名ほど追加募集して16名以上にしておくと安心です。`;
+          elVerdict.textContent = `ギリギリ合格ライン（余裕 +${effective - 12}名）：1〜2名がアンインストールまたはオプトアウトすると14日連続カウントが途切れる。可能ならあと${16 - effective}名ほど追加募集して16名以上にする`;
         } else {
           elVerdict.classList.add("is-danger");
-          elVerdict.textContent = `人数不足（あと ${12 - effective}名 必要）：オプトイン済みテスターが12名未満のため14日カウントが進行しません。Googleグループ連携と参加URL（play.google.com/apps/testing/...）を使って最低16名以上の確保を目指しましょう。`;
+          elVerdict.textContent = `人数不足（あと ${12 - effective}名 必要）：オプトイン済みテスターが12名未満のため14日カウントが進行しない。Googleグループ連携と参加URL（play.google.com/apps/testing/...）で最低16名以上を確保`;
         }
       }
     };
@@ -572,7 +572,7 @@
     if (list.length === 0) {
       grid.innerHTML = `
         <div class="rejection-card" style="grid-column:1 / -1; text-align:center; padding:32px;">
-          <p style="margin:0;color:var(--ink-muted);font-weight:700;">条件に一致するリジェクト事例が見つかりませんでした。検索キーワードを短くしてお試しください。</p>
+          <p style="margin:0;color:var(--ink-muted);font-weight:700;">条件に一致するリジェクト事例がない。検索キーワードを短くする</p>
         </div>
       `;
       return;
