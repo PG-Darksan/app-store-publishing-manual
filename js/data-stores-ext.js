@@ -489,7 +489,7 @@ npx web-ext sign --channel=listed --api-key=$AMO_JWT_ISSUER --api-secret=$AMO_JW
           },
           {
             title: "`innerHTML` の代わりに `textContent` / DOM API を使う",
-            desc: "Firefoxの審査はXSS対策が厳格だ。外部データや変数を `innerHTML` に流し込むコードは自動警告・手動差し戻しの定番なので、`document.createElement` と `textContent` で安全にDOM構築してください"
+            desc: "Firefoxの審査はXSS対策が厳格だ。外部データや変数を `innerHTML` に流し込むコードは自動警告・手動差し戻しの定番なので、`document.createElement` と `textContent` で安全にDOM構築する"
           }
         ],
         screen: {
@@ -551,7 +551,7 @@ npx web-ext sign --channel=listed --api-key=$AMO_JWT_ISSUER --api-secret=$AMO_JW
             {
               id: "2",
               title: "lockファイル（package-lock.json）を必ず同梱する",
-              body: "レビュアー環境で依存パッケージのバージョンが変わってビルド結果が食い違うのを防ぐため、`package-lock.json` と正確なNodeバージョン指定を必ず含めてください"
+              body: "レビュアー環境で依存パッケージのバージョンが変わってビルド結果が食い違うのを防ぐため、`package-lock.json` と正確なNodeバージョン指定を必ず含める"
             },
             {
               id: "3",
